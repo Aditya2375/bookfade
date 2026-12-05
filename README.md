@@ -2,7 +2,7 @@
 
 **Live: https://aditya2375.github.io/bookfade/**
 
-Replay of a real Binance.US BTCUSDT order book session. The book is rebuilt from the `btcusdt@depth@100ms` diff stream plus a REST depth snapshot, following Binance's documented procedure, and drawn as a heat map (time across, price up; cyan bids, amber asks) with a depth ladder at the playhead.
+Replay of a real Binance.US BTCUSDT order book session (80 s recording, 157 half-second frames). The book is rebuilt from the `btcusdt@depth@100ms` diff stream plus a REST depth snapshot, following Binance's documented procedure, and drawn as a heat map (time across, price up; cyan bids, amber asks) with a depth ladder at the playhead.
 
 ## Keeping the book honest
 `pipeline/book.py`: buffer diffs, take a snapshot, drop updates with `u <= lastUpdateId`, apply the first update with `U <= lastUpdateId+1 <= u`, then require `U == previous u + 1`. A gap discards the book and resyncs from a new snapshot. `tests/test_book.py` covers dropped, bridging, gap-after-snapshot, gap-between-events, zero-size removal and contiguous updates.

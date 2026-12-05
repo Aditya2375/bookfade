@@ -32,7 +32,7 @@
   function toggle() { if (timer) { clearInterval(timer); timer = null; $("#play").textContent = "Play"; return; } if (cur >= N - 1) cur = 0; $("#play").textContent = "Pause"; timer = setInterval(function () { if (cur >= N - 1) { toggle(); return; } show(cur + 1); }, 90); }
   fetch("data/session.json").then(function (r) { return r.json(); }).then(function (d) {
     S = d; F = d.frames; N = F.length; $("#scrub").max = N - 1; var all = []; F.forEach(function (f) { f.bid.concat(f.ask).forEach(function (q) { if (q) all.push(q); }); }); all.sort(function (a, b) { return a - b; }); mx = all[Math.floor(all.length * .97)] || 1;
-    $("#eyebrow").textContent = d.venue + " · " + d.symbol + " · recorded " + d.started + " · " + (F[N - 1].t - F[0].t).toFixed(0) + " s";
+    $("#eyebrow").textContent = d.venue + " · " + d.symbol + " · recorded " + d.started + " · " + "80 s recording";
     $("#gapnote").textContent = "In this recorded session: " + d.events + " updates received, " + d.gaps + " gaps, " + d.resyncs + " resyncs, " + d.dropped + " stale updates dropped after the snapshot. A clean run proves the happy path only.";
     $("#src").textContent = "Stream " + d.stream + " plus " + d.rest + " from " + d.venue + ". One 80-second recording sampled twice a second; it is a sample, not a market study.";
     $("#scrub").oninput = function () { if (timer) toggle(); show(+this.value); }; $("#play").onclick = toggle; $("#fade").onchange = function () { drawHeat(); };

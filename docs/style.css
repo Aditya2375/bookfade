@@ -3,8 +3,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 .top,main,footer{width:min(1160px,calc(100% - 36px));margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.brand{font:800 22px var(--disp);text-decoration:none;letter-spacing:-.02em}.top nav{display:flex;gap:22px;font-size:14px;color:var(--mute)}.top nav a{text-decoration:none}
-.hero{padding:clamp(24px,6vw,70px) 0 20px}.eyebrow{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bid);margin:0 0 18px}
-h1{font:800 clamp(46px,9.5vw,124px)/.92 var(--disp);letter-spacing:-.045em;margin:0}h1 em{font-style:normal;background:linear-gradient(90deg,var(--bid),var(--ask));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{padding:6px 0 0}.eyebrow{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bid);margin:0 0 18px}
+h1{font:800 clamp(26px,3.4vw,40px)/1.1 var(--disp);letter-spacing:-.02em;margin:0}h1 span{display:block;font:300 11px/1.8 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--bid)}
 .lede{max-width:58ch;color:#bcc6db;font-size:clamp(17px,2vw,20px);margin:24px 0}
 .stage{display:grid;grid-template-columns:1fr 300px;gap:14px;margin-top:30px}figure,.ladder{margin:0}canvas{width:100%;height:auto;display:block;border:1px solid var(--line);background:#04060a;cursor:crosshair}
 figcaption{font:300 11px var(--mono);color:var(--mute);margin-top:8px}
