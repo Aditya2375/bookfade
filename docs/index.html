@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bookfade: watch an order book thin out</title>
+<meta name="description" content="Replay of a real Binance.US BTCUSDT order book session, rebuilt from the diff-depth stream and a REST snapshot.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Martian+Mono:wght@300;400;500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="brand" href="#">bookfade</a><nav><a href="#replay">Replay</a><a href="#how">How</a></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow" id="eyebrow">Order book replay</p>
+<h1>Liquidity<br>is a <em>rumour.</em></h1>
+<p class="lede">Every bright band is resting size at one price. Scrub the tape and watch bands appear, thicken, and vanish when someone cancels. This is a real session, rebuilt from the exchange's own update stream.</p>
+</section>
+<section id="replay">
+<div class="stage">
+<figure><canvas id="heat" width="900" height="440" aria-label="Order book heat map: time across, price up"></canvas><figcaption>time → · price ↑ · cyan bids, amber asks · white line is the mid price</figcaption></figure>
+<div class="ladder"><canvas id="lad" width="320" height="440" aria-label="Book depth at the playhead"></canvas><figcaption>the book at the playhead</figcaption></div>
+</div>
+<div class="bar">
+<button class="chip" id="play">Play</button>
+<input type="range" id="scrub" min="0" max="100" value="0" aria-label="Replay position">
+<label class="tg"><input type="checkbox" id="fade" checked> fade the past</label>
+</div>
+<div class="read" id="read" aria-live="off"></div>
+</section>
+<section id="how" class="cols">
+<div><h3>Rebuilding the book</h3><p>Binance sends changes, not books. The recorder buffers the diff stream, takes a REST snapshot, drops updates older than it, and applies the first update that straddles the snapshot id. After that every update must start exactly one past the last (<code>U = previous u + 1</code>). A level with size 0 is deleted.</p></div>
+<div><h3>When it breaks</h3><p>If an update skips ahead, the book is no longer trustworthy. The recorder throws it away, takes a new snapshot and bridges again. That logic is unit-tested with synthetic gaps (<code>tests/test_book.py</code>). <b id="gapnote"></b></p></div>
+<div><h3>Where the data is from</h3><p id="src"></p><p class="muted">Binance's global endpoint refuses connections from the build environment (HTTP 451), so this uses Binance.US. Its book is thinner than the global one. Prices are in 5-dollar buckets around the start price; size is summed per bucket.</p></div>
+</section>
+</main>
+<footer><span>bookfade</span><a href="https://github.com/Aditya2375/bookfade">Source on GitHub</a></footer>
+<script src="fx.js"></script><script src="app.js"></script></body></html>
